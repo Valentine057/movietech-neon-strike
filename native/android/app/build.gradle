@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.movietech.neonstrike'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.movietech.neonstrike'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // The same validated web game is embedded, with no hosted dependency.
+    sourceSets {
+        main {
+            assets.srcDirs = [file('../../../dist')]
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
